@@ -19,10 +19,10 @@ This tutorial outlines the implementation of on-premises Active Directory within
 
 <h2>High-Level Deployment and Configuration Steps</h2>
 
-- Create two Virtual Machines. One Virtual Machine will be the Domain Controller.
+- Create two Virtual Machines: one as the Domain Controller and the other running Windows 11 as a client system.
 - Disable Windows Firewall
 - Set Windows 11 VM DNS settings to the Domain Controllers' private IP Address
-- Use PowerShell for ping success
+- Verify network communication using PowerShell
 
 <h2>Deployment and Configuration Steps</h2>
 
@@ -30,21 +30,18 @@ This tutorial outlines the implementation of on-premises Active Directory within
 <img width="425" height="611" alt="image" src="https://github.com/user-attachments/assets/9629b198-50bb-4405-9fee-0c42f68bf53b" />
 </p>
 <p>
-I created two Virtual Machines, one for "Windows 11" and the other will transition into the "Domain Controller". The Windows 11 VM will join the Domain Controller VM and have access to its server. Both Virtual Machines have their own virtual NIC (Network Interface Card), but I set the DNS IP Address and the Windows 11 (NIC) to the same IP Address as the Domain Controller.  </p>
-<br />
+I created two virtual machines—one running Windows 11 and the other designated as the Domain Controller. The Windows 11 VM was configured to join the domain managed by the Domain Controller and access its network resources. Each virtual machine has its own virtual NIC (Network Interface Card); however, the DNS IP address on the Windows 11 VM was set to the Domain Controller’s IP address to enable proper name resolution and domain communication.<br />
 
 <p>
 <img width="688" height="514" alt="image" src="https://github.com/user-attachments/assets/7ef2b4c6-6501-4125-8eb6-751b2cd6ae79" />
 
 </p>
 <p>
-Log in to the Domain Controller Virtual Machine and disable the Windows Firewall. Copy its public IP Address and log into the Remote Desktop Protocol, search for "Windows Firewall" from the start menu to disable. Now, copy the Domain Controllers VM IP Address before going to Windows 11 VM network settings to access its NIC (Network Interface Card) to paste the Domain Controller private IP Address. </p>
-<br />
+After setting up the virtual environment, I logged into the Domain Controller VM to configure essential network settings. I began by disabling the Windows Firewall to allow full communication between the domain and client machines. Using Remote Desktop Protocol (RDP), I connected to the Domain Controller via its public IP address and confirmed the firewall configuration through the Windows Defender Firewall settings. Once I verified the connection, I copied the Domain Controller’s private IP address and set it as the DNS server within the Windows 11 VM’s NIC (Network Interface Card) configuration.<br />
 
 <p>
 <img width="831" height="249" alt="image" src="https://github.com/user-attachments/assets/55b62a51-a1b8-40bd-bfe5-197b26abe14e" />
 
 </p>
 <p>
-Go back to the Virtual Machines and restart the Windows 11 VM. Now log into Windows 11 VM and attempt to ping the Domain Controller VM. We do this by copying the Domain Controllers VM's private IP Address. Open PowerShell by clicking the Start logo on Windows and typing "PowerShell" in the search bar. Once open, type "ping (Domain Controllers VM private IP Address)". Run "ipconfig /all" to make sure DNS settings show Domain Controller VM private IP Address.</p>
-<br />
+After configuring the network settings, I restarted the Windows 11 virtual machine to apply the changes. Once the system was back online, I logged into the Windows 11 VM and verified connectivity with the Domain Controller. Using the Domain Controller’s private IP address, I opened PowerShell from the Start menu and executed a ping command to confirm successful network communication between the two machines. To validate the configuration, I ran ipconfig /all and confirmed that the DNS server address correctly displayed the Domain Controller’s private IP.<br />
